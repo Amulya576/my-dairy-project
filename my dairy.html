@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>RangoliDiary | Colorful Secure Vault</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="my dairy.css">
+</head>
+<body>
+<div class="app-container" id="appRoot">
+  <!-- SCREEN 1: CREATE VAULT -->
+  <div id="vaultCreateScreen" class="screen">
+    <div class="vault-card">
+      <i class="fas fa-chess-queen" style="font-size: 3.5rem; color: #FF6B6B; margin-bottom: 20px;"></i>
+      <h1>🌸 Create Your Vault 🌸</h1>
+      <p class="sub">One master password. Eternal privacy. Colorful memories!</p>
+      <div class="input-group">
+        <label><i class="fas fa-key"></i> Strong Vault Password</label>
+        <input type="password" id="vaultPassword" placeholder="Min 8 chars, letters+numbers">
+        <div id="vaultError" class="error-msg"></div>
+      </div>
+      <button id="createVaultBtn"><i class="fas fa-shield-alt"></i> Initialize Secure Vault</button>
+      <div style="margin-top: 24px; font-size:0.75rem; color:#e67e22;">🔐 This vault is created once. Store password safely.</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: UNLOCK VAULT -->
+  <div id="vaultUnlockScreen" class="screen">
+    <div class="vault-card">
+      <i class="fas fa-fingerprint" style="font-size: 3rem; color: #FF8E53;"></i>
+      <h1>🌼 Unlock Your Diary 🌼</h1>
+      <p class="sub">Enter your vault master password</p>
+      <div class="input-group">
+        <label><i class="fas fa-lock"></i> Master Password</label>
+        <input type="password" id="unlockPassword" placeholder="Your vault key">
+        <div id="unlockError" class="error-msg"></div>
+      </div>
+      <button id="unlockVaultBtn"><i class="fas fa-door-open"></i> Open Vault</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: MAIN DIARY -->
+  <div id="diaryMainScreen" class="screen">
+    <div class="diary-header">
+      <div class="greeting"><i class="fas fa-journal-whills"></i> ✨ My Colorful Diary ✨</div>
+      <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Lock Vault</button>
+    </div>
+    <div class="diary-layout">
+      <div class="entry-form">
+        <div class="section-title"><i class="fas fa-feather-alt"></i> 📝 New Memory</div>
+        <div class="input-group">
+          <label><i class="far fa-calendar-alt"></i> Date</label>
+          <input type="date" id="entryDate">
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-smile"></i> Mood</label>
+          <select id="entryMood">
+            <option value="😊 Happy">😊 Happy</option><option value="😌 Calm">😌 Calm</option><option value="😢 Reflective">😢 Reflective</option>
+            <option value="🤩 Excited">🤩 Excited</option><option value="😤 Inspired">😤 Inspired</option><option value="❤️ Loved">❤️ Loved</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-heading"></i> Title (first line auto)</label>
+          <input type="text" id="entryTitlePreview" readonly style="background:#FFF8F0;">
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-pen-fancy"></i> Full Content</label>
+          <textarea rows="4" id="entryText" placeholder="Write your diary entry...&#10;First line becomes title."></textarea>
+        </div>
+        <div class="input-group">
+          <label><i class="fas fa-lock"></i> Entry-level Password (required to open this entry)</label>
+          <input type="password" id="entryPassword" placeholder="Set a password for this specific entry">
+        </div>
+        
+        <div class="media-buttons">
+          <button class="media-btn" id="uploadPhotoBtn"><i class="fas fa-image"></i> Photo</button>
+          <button class="media-btn" id="uploadVideoBtn"><i class="fas fa-video"></i> Video</button>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none">
+        <input type="file" id="videoInput" accept="video/*" style="display:none">
+        
+        <div class="voice-recorder" id="voiceRecorderSection">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <i class="fas fa-microphone-alt" style="color: #e67e22;"></i>
+            <span style="font-weight: 700; color:#c0392b;">Voice Note</span>
+          </div>
+          <div id="recordingControls" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button id="startRecordBtn" class="record-btn"><i class="fas fa-microphone"></i> Record</button>
+            <button id="stopRecordBtn" class="stop-btn" style="display: none;"><i class="fas fa-stop"></i> Stop</button>
+            <div id="recordingTimer" class="recording-timer" style="display: none;">00:00</div>
+            <div id="recordingWave" class="wave-animation" style="display: none;">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+        </div>
+        <div id="pendingMediaPreview" style="margin: 12px 0; display: flex; flex-wrap: wrap; gap: 10px;"></div>
+        <button id="saveEntryBtn"><i class="fas fa-save"></i> Save Entry</button>
+      </div>
+
+      <div class="entries-list">
+        <div class="section-title"><i class="fas fa-search"></i> 🔍 Search Memories</div>
+        <div class="search-bar">
+          <i class="fas fa-search" style="color:#e67e22;"></i>
+          <input type="text" id="searchInput" placeholder="Search by date / keyword in title...">
+          <i class="fas fa-times-circle" id="clearSearch" style="cursor:pointer; color:#e67e22;"></i>
+        </div>
+        <div class="entries-grid" id="entriesContainer"></div>
+      </div>
+    </div>
+    <footer style="margin-top: 30px; text-align:center; font-size:0.7rem; color:#c0392b; font-weight:600;">🎨 Each entry has its own password • Click download to save entry with all media as ZIP 🎉</footer>
+  </div>
+</div>
+
+<!-- Modal for viewing entry -->
+<div id="entryModal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 style="color:#c0392b;" id="modalTitle">Protected Entry</h2>
+      <button class="icon-btn close-modal" id="closeModalBtn"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="modalDateMood" style="color:#e67e22; margin-bottom:12px; font-weight:600;"></div>
+    <div class="entry-password-field" id="passwordPromptArea">
+      <label><i class="fas fa-unlock-alt"></i> 🔐 This entry requires password:</label>
+      <input type="password" id="entryUnlockPassword" placeholder="Entry password" style="margin: 12px 0;">
+      <button id="verifyEntryPasswordBtn" class="unlock-entry-btn"><i class="fas fa-check-circle"></i> Verify & Open</button>
+      <div id="entryPassError" style="color:#e74c3c; font-size:0.8rem; margin-top:6px;"></div>
+    </div>
+    <div id="entrySecureContent" style="display:none;">
+      <div id="modalFullContent" style="color:#2c3e50; line-height:1.6; background:#FFF8F0; padding:18px; border-radius:32px; white-space: pre-wrap; border:1px solid #FFD700;"></div>
+      <div id="modalMedia" class="media-grid"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="my dairy.js"></script>
+</body>
+</html>
